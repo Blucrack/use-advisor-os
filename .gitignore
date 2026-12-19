@@ -1,0 +1,23 @@
+# Secrets and local overrides
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*credentials*.json
+.claude/settings.local.json
+.mcp.local.json
+
+# Private client and owner data (kept locally, never pushed)
+data/inputs/**
+!data/inputs/**/.gitkeep
+data/research/performance/**
+!data/research/performance/.gitkeep
+data/logs/**
+!data/logs/.gitkeep
+data/decisions/pending/**
+!data/decisions/pending/.gitkeep
+
+# OS / tooling
+.DS_Store
+__pycache__/

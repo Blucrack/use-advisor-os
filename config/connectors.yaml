@@ -1,0 +1,137 @@
+# Connector registry: one entry per data source or action channel.
+# status: untested | tested | blocked | not_configured
+# Nothing here may be described as working until status is `tested` with a test note in docs/.
+# Credentials are NEVER stored here: use claude.ai connectors, env vars (see .env.example) or the OS keychain.
+# Audit date of this file: 2026-12-19 (Phase 1). Phase 4 tests each entry.
+
+property:
+  - id: dld_dubai_pulse
+    name: DLD transactions (Dubai Pulse open data / DXBinteract)
+    type: public_web_or_open_data
+    access: read
+    status: untested
+    notes: Primary source for Dubai transaction prices.
+  - id: property_monitor
+    name: Property Monitor
+    type: licensed_platform
+    access: none
+    status: excluded
+    notes: EXCLUDED (owner decision 2026-12-19). The owner promised Property Monitor not to use the account with AI. No agent may access it, log in, read its pages, or process its exports. Do not re-enable.
+  - id: geniemap
+    name: GenieMap
+    type: licensed_platform
+    access: read
+    status: untested
+    notes: Owner confirmed access on 2026-12-19. Route (owner's signed-in browser session vs. exports into data/inputs/) to be set and tested in Phase 4. Respect GenieMap's terms; no bulk extraction.
+  - id: adrec_dari
+    name: ADREC / DARI (Abu Dhabi)
+    type: public_web
+    access: read
+    status: untested
+  - id: bayut
+    name: Bayut
+    type: public_web
+    access: read
+    status: untested
+    notes: Listings only (asking prices). Respect terms of use; no bulk scraping.
+  - id: property_finder
+    name: Property Finder
+    type: public_web
+    access: read
+    status: untested
+    notes: Listings only (asking prices). Respect terms of use; no bulk scraping.
+  - id: developer_sites
+    name: Developer websites and sales offers
+    type: public_web
+    access: read
+    status: untested
+  - id: hasdata_scrape
+    name: HasData plugin (generic URL scrape, Google search)
+    type: plugin
+    access: read
+    status: untested
+    needs: HASDATA_API_KEY in environment. Its real-estate endpoints cover US portals, not UAE.
+
+macro:
+  - id: web_search
+    name: Claude Code WebSearch / WebFetch
+    type: built_in
+    access: read
+    status: untested
+  - id: adgm_difc_registers
+    name: ADGM and DIFC public registers and newsrooms
+    type: public_web
+    access: read
+    status: untested
+
+performance:
+  - id: crm
+    name: Bitrix24 CRM (confirmed by owner 2026-12-19)
+    type: tbd
+    access: read
+    status: not_configured
+    needs: Choose route in Phase 4 - read-only Bitrix24 REST webhook (token in .env as BITRIX24_WEBHOOK_URL), an MCP server, or CSV/XLSX exports into data/inputs/crm/.
+  - id: google_calendar
+    name: Google Calendar (claude.ai connector)
+    type: mcp_connector
+    access: read
+    status: untested
+    notes: Connected at account level on 2026-12-19. Write tools exist; guard hook asks before any.
+  - id: gmail
+    name: Gmail (claude.ai connector)
+    type: mcp_connector
+    access: read
+    status: untested
+    notes: For lead and follow-up signals only. Sending requires approval.
+  - id: notion
+    name: Notion (claude.ai connector)
+    type: mcp_connector
+    access: read
+    status: untested
+    notes: Possible home for tasks and meeting notes; confirm with owner.
+  - id: zoho_mail
+    name: Zoho Mail (claude.ai connector)
+    type: mcp_connector
+    access: read
+    status: blocked
+    notes: Connection incomplete on 2026-12-19.
+
+social:
+  - id: instagram_plugin
+    name: Instagram plugin (DMs, comments, posts)
+    type: plugin
+    access: read
+    status: untested
+    needs: Owner signs in to Instagram through the plugin.
+  - id: metricool
+    name: Metricool (claude.ai connector)
+    type: mcp_connector
+    access: read
+    status: untested
+    notes: Owner confirmed (2026-12-19) Instagram analytics come from Metricool. Primary source for Agent 4. Scheduling tools exist; guard hook asks first.
+  - id: instagram_exports
+    name: Instagram Insights exports
+    type: file
+    access: read
+    path: data/inputs/instagram/
+    status: not_configured
+
+strategy:
+  - id: google_drive_sheets
+    name: Google Drive and Sheets (claude.ai connectors)
+    type: mcp_connector
+    access: read
+    status: untested
+  - id: prior_research_repos
+    name: GitHub repos uae-real-estate-research and uae-real-estate-investment-research
+    type: git
+    access: read
+    status: untested
+
+delivery:
+  - id: report_delivery
+    name: Daily report delivery (email, Slack, Notion or file only)
+    type: tbd
+    access: write
+    status: not_configured
+    notes: Phase 7. Requires owner approval of channel and recipients. Slack connector connection incomplete on 2026-12-19.

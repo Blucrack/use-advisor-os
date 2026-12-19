@@ -1,0 +1,14 @@
+# What the agents should focus on. Owner: edit freely.
+emirates: [Dubai, Abu Dhabi]
+property:
+  segments: [residential, commercial]
+  focus_areas_dubai: []        # e.g. [Dubai Hills Estate, Business Bay, JVC, Dubai Creek Harbour]
+  focus_areas_abu_dhabi: []    # e.g. [Saadiyat Island, Yas Island, Al Reem Island]
+  developers: []               # e.g. [Emaar, Aldar, Sobha, Nakheel, Damac, Ellington, Binghatti]
+  budget_bands_aed: []         # e.g. ["1M-2M", "2M-5M", "5M+"]
+  unit_types: []               # e.g. [studio, 1BR, 2BR, villa, office]
+macro:
+  topics: [ADGM, DIFC, interest rates, FDI, sovereign wealth funds, infrastructure, corporate relocations, visas]
+social:
+  owner_instagram_handle: null
+  competitors: []              # public handles of UAE brokers to monitor

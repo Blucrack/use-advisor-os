@@ -1,0 +1,18 @@
+# Business targets used by performance-planning and chief-of-staff.
+# Owner: replace every null with your own figure. Agents treat null as "no target set".
+period: monthly          # monthly | quarterly
+currency: AED
+targets:
+  new_leads: null
+  qualified_leads: null
+  calls: null
+  meetings_or_viewings: null
+  offers_made: null
+  deals_closed: null
+  gross_commission_aed: null
+  content_posts: null
+  instagram_followers_net: null
+response_time_hours:
+  new_lead: 1
+  follow_up_promised: 24
+stalled_deal_days: 14

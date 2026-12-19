@@ -1,0 +1,13 @@
+# Usage controls. Enforced partly by .claude/hooks/guard.py and agent maxTurns,
+# and followed by chief-of-staff as operating rules.
+max_tool_calls_per_session: 400   # hard stop in guard.py
+max_retries_per_agent: 1
+max_web_fetches_per_agent: 25
+max_runs_per_day: 2
+specialist_models:
+  property-intel: sonnet
+  macro-intel: sonnet
+  performance-planning: sonnet
+  social-media-intel: sonnet
+  strategy-finance: opus
+  chief-of-staff: opus
