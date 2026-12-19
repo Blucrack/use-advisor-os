@@ -9,15 +9,19 @@ secrets/
 .mcp.local.json
 
 # Private client and owner data (kept locally, never pushed)
-data/inputs/**
-!data/inputs/**/.gitkeep
-data/research/performance/**
+data/inputs/*/*
+!data/inputs/*/.gitkeep
+data/research/performance/*
 !data/research/performance/.gitkeep
-data/logs/**
+data/logs/*
 !data/logs/.gitkeep
-data/decisions/pending/**
+data/decisions/pending/*
 !data/decisions/pending/.gitkeep
 
 # OS / tooling
 .DS_Store
 __pycache__/
+
+# Mac-only install helpers from the first setup
+claude-config/
+install-claude-config.sh
