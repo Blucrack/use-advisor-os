@@ -20,7 +20,9 @@ clients need action today, and in what order to do things.
 
 Check `config/connectors.yaml` for each source's status.
 
-- CRM: connector or exports in `data/inputs/crm/` (CSV/XLSX). Expected fields: lead/client, stage,
+- CRM (Bitrix24): `python3 scripts/bitrix24_read.py export <method> data/inputs/crm/<file>.json`
+  (read-only allowlist; methods such as crm.lead.list, crm.deal.list, crm.activity.list), or owner
+  exports in `data/inputs/crm/` (CSV/XLSX). Expected fields: lead/client, stage,
   source, budget, last contact, next step, owner notes, deal value, commission.
 - Calendar: calendar connector or exports in `data/inputs/calendar/`.
 - Tasks and notes: task tool or notes connector if configured; `data/inputs/` files otherwise.

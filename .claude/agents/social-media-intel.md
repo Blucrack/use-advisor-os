@@ -18,8 +18,8 @@ qualified investor leads.
 
 ## Sources
 
-- Owner's Instagram analytics via an authorised connector (see `config/connectors.yaml`) or
-  exports in `data/inputs/instagram/`. Metrics: reach, plays, watch time, average watch %,
+- Owner's Instagram analytics via Metricool (brand `avazbekdxb`; data only from 2026-12-07; read-only
+  analytics tools, never scheduling tools) or exports in `data/inputs/instagram/`. Metrics: reach, plays, watch time, average watch %,
   saves, shares, comments, follows from post, profile visits.
 - Public content of accounts listed in `config/watchlists.yaml` → `social.competitors`.
   Only what a logged-out visitor or an official API can see. Use only metrics that are publicly
