@@ -17,7 +17,7 @@ tested yet.** That is the first step of Phase 5 (see "Owner actions").
 | Google Sheets | 3, 5 | Read header row of `avazbek_leads` | Works. Tab "Ellington EP", columns: Contact Name, Phone Number, 3 comment columns. Lead data, not a CRM export. | tested |
 | Notion | 3 | Get workspace and user | Works. Workspace "avazbekyunus's Space". Content not yet mapped. | tested |
 | Metricool | 4 | Brand settings; Instagram reels and evolution metrics for the last 90 days | Works. Brand `avazbekdxb` (Instagram). Followers 367 → 371 (9–17 Dec). **Data starts 2026-12-07**, when Metricool was connected. **0 reels and 0 content** recorded in the period. | tested |
-| Bitrix24 CRM | 3 | Registry search; ~/Bitrix24 folder | **No connector exists.** The official Bitrix24 MCP server serves API docs only and has no CRM data access ([source](https://apidocs.bitrix24.com/ai-tools/mcp.html)). ~/Bitrix24 is empty. Added `scripts/bitrix24_read.py`, a read-only client limited to an allowlist of list/get methods. Its refusal of write methods was tested. | not_configured |
+| Bitrix24 CRM | 3 | Inbound webhook (scope `crm`) plus `scripts/bitrix24_read.py test`, run by the owner on the Mac at 23:36 | **Works (read-only).** Portal a1-properties.bitrix24.com. Counts: **133 leads, 0 deals, 0 contacts, 2,294 activities**. The official Bitrix24 MCP server serves API docs only ([source](https://apidocs.bitrix24.com/ai-tools/mcp.html)), so this script is the route. Its refusal of write methods was tested. | tested |
 | GenieMap | 1 | Opened geniemap.net in the Mac's built-in browser | Works **in the Claude desktop browser**, signed in as "A1 Properties". 2,788 projects listed, each card showing price-from and handover. It is not reachable from Claude Code CLI unless GenieMap is also signed in through Claude in Chrome. | tested (desktop browser only) |
 | DLD website | 1 | Fetch dubailand.gov.ae | Page loads (news, services). The transactions widget shows no figures in the static page. | tested |
 | Dubai Pulse DLD transactions | 1 | Fetch dataset page | Daily CSV and an API. **Access needs a request, approved within about 14 days**. The API key and secret arrive by email. | not_configured |
@@ -36,13 +36,13 @@ tested yet.** That is the first step of Phase 5 (see "Owner actions").
 
 - **Agent 1 (property)**: Bayut, Property Finder and developer sites work today. GenieMap works only through a browser session. DLD transaction data needs the Dubai Pulse request, or DXBinteract through a browser.
 - **Agent 2 (macro)**: DIFC and ADGM work. CBUAE and WAM need a browser, or Reuters/The National coverage as a fallback.
-- **Agent 3 (performance)**: Calendar, Gmail, Drive/Sheets and Notion work, but the calendar has no recent events and there is **no CRM access** yet. The agent would currently report "NOT RECORDED" for almost every metric.
+- **Agent 3 (performance)**: Bitrix24 is readable: 133 leads and 2,294 activities. There are **0 deals and 0 contacts**. Either the pipeline is run from leads only, or the webhook user cannot see deals. Conversion and commission tracking need deals, or a lead-stage mapping to be agreed in Phase 5. Calendar, Gmail, Drive/Sheets and Notion work, but the calendar has no recent events.
 - **Agent 4 (social)**: Metricool works, but there are only 12 days of history and no content in the last 90 days. Historical reel performance needs an Instagram Insights export or the Instagram plugin.
 - **Agent 5 (strategy)**: Drive/Sheets work, but no investment models were found. The two prior research repos are not yet attached to the project.
 
 ## Owner actions needed before Phase 5
 
-1. **Bitrix24 webhook** (required for Agent 3). In Bitrix24 go to Developer resources → Other → Inbound webhook, tick `crm` (and `user`, `task` if you use tasks), save, and copy the URL. Put it on the Mac in `~/Claude Code/uae-advisor-os/.env` as `BITRIX24_WEBHOOK_URL=...`. Never paste it in chat. Then run `python3 scripts/bitrix24_read.py test`. It prints only scopes and record counts.
+1. ~~Bitrix24 webhook~~: done 2026-12-19. Saved in `.env` on the Mac and tested. The Claude sandbox on the Mac cannot reach bitrix24.com, so Bitrix24 calls must run from Claude Code on the Mac itself.
 2. **Check connectors in Claude Code on the Mac**: run `claude mcp list` inside the project folder. Calendar, Gmail, Drive, Sheets, Notion and Metricool should appear as claude.ai connectors.
 3. **Investment models**: tell us where your spreadsheets live (a Drive folder, or files in `data/inputs/models/`).
 4. **Optional, better data**:

@@ -79,7 +79,8 @@ performance:
     type: rest_webhook
     client: scripts/bitrix24_read.py (read-only allowlist)
     access: read
-    status: not_configured
+    status: tested
+    tested_2026_12_19: \"Owner ran test on Mac: scope crm; 133 leads, 0 deals, 0 contacts, 2294 activities. Portal a1-properties.bitrix24.com. Not reachable from the Claude Mac sandbox (proxy); runs from Claude Code on the Mac.\"
     needs: Choose route in Phase 4 - read-only Bitrix24 REST webhook (token in .env as BITRIX24_WEBHOOK_URL), an MCP server, or CSV/XLSX exports into data/inputs/crm/.
   - id: google_calendar
     name: Google Calendar (claude.ai connector)
