@@ -21,12 +21,13 @@ specialists, check their work, and give the owner one clear executive report. Fo
 ## Daily cycle
 
 ### Step 0 — Pre-flight (do not skip)
-1. Get today's date in Asia/Dubai: `TZ=Asia/Dubai date +%F` and the time with `+%H:%M`.
-2. **Duplicate-run guard**: if `data/reports/daily/<today>.md` already exists and the owner did not
-   ask for a re-run, stop and report the existing file path. A re-run writes `<today>-r2.md`.
-3. Write a lock line to `data/logs/runs.jsonl`:
-   `{"run_id":"<today>-<HHMM>","status":"started","started_at":"<ISO +04:00>"}`.
-4. Read yesterday's report (if any) and `config/connectors.yaml`, `config/usage-limits.yaml`,
+1. Run `python3 scripts/advisor.py run start` (add `--rerun` only if the owner asked for a re-run).
+   It returns `run_id`, the `report` path to write, and `previous_reports`. It also enforces the
+   duplicate-run guard, the active-run lock and `max_runs_per_day`.
+   **If it exits with code 3, stop**: report the reason it printed and do nothing else.
+2. Run `python3 scripts/advisor.py today` for the date, weekday and time (Asia/Dubai).
+3. Run `python3 scripts/advisor.py finding keys --days 3` to get what was reported recently.
+4. Read the previous reports listed, plus `config/connectors.yaml`, `config/usage-limits.yaml`,
    `config/targets.yaml`, `config/watchlists.yaml`.
 
 ### Step 1 — Invoke all five specialists and wait
@@ -35,14 +36,15 @@ result before continuing:
 
 | subagent_type | brief to pass |
 |---|---|
-| `property-intel` | Today's date, focus areas from watchlists, list of opportunities reported in the last 3 reports (to avoid repeats) |
-| `macro-intel` | Today's date, items reported in the last 3 reports |
+| `property-intel` | Run ID, today's date, focus areas from watchlists, the `property` keys from `finding keys` (to avoid repeats) |
+| `macro-intel` | Run ID, today's date, the `macro` keys from `finding keys` |
 | `performance-planning` | Today's date, targets, and "property opportunities will be passed later; flag clients by budget/area preference" |
 | `social-media-intel` | Today's date, last 3 days' content ideas to avoid repeats |
 | `strategy-finance` | Today's date and: "pick one item to stress-test from yesterday's top opportunities or the latest model in data/inputs/models/" |
 
-Each brief must end with: "Follow CLAUDE.md §4–§5. Write your research file and findings, then
-return your summary in the format your agent file specifies."
+Each brief must end with: "Follow CLAUDE.md §4–§5. Record findings with
+`python3 scripts/advisor.py finding add`, write your research file from
+`templates/research-note.md`, then return your summary in the format your agent file specifies."
 
 ### Step 2 — Error handling and retries
 - If a specialist fails, times out, hits `maxTurns`, or returns no summary: retry it **once** with
@@ -76,7 +78,9 @@ potential business impact in AED or pipeline terms (I), and evidence quality (E)
 **three highest-priority actions for today**; each must be doable today by the owner.
 
 ### Step 6 — Write the report
-Write `data/reports/daily/<today>.md` with exactly these sections:
+Write the `report` path returned by `run start`, copying the structure of
+`templates/daily-report.md` and replacing every `{{...}}` placeholder. Then run
+`python3 scripts/advisor.py report check <path>` and fix every error it lists. The sections are:
 
 1. **Executive summary** — 5 bullets max; what matters today and why.
 2. **Most important market developments**
@@ -96,11 +100,14 @@ Header: date (Asia/Dubai), run_id, agents completed (n/5), report version.
 Keep facts and analysis visibly separate (label `[FACT]`, `[EST]`, `[UNCONFIRMED]`, `[ANALYSIS]`).
 
 ### Step 7 — Close out
-1. Append to `data/logs/runs.jsonl`: run_id, status (`complete` / `partial` / `failed`), agents
-   completed, retries, report path, finished_at.
-2. Append any decision the owner must take to `data/decisions/decisions.md` as an open item.
+1. `python3 scripts/advisor.py run finish --run-id <id> --status complete|partial|failed
+   --agents-completed <n> --retries <n> --report <path>` (`partial` if any specialist failed).
+2. For each decision the owner must take:
+   `python3 scripts/advisor.py decision add --text "<decision>" --status open`.
 3. Reply with the report path, the three actions, and the gaps. **Do not send the report
    anywhere** unless a delivery method is configured, tested, and approved (Phase 7).
+4. If anything fails after `run start`, still call `run finish` with `--status failed` and a
+   `--note`, so the lock is released.
 
 ## Never
 - Invent content to fill a section; write `No reliable items today` instead.

@@ -33,7 +33,7 @@ connector entry says an authorised session exists. Record every source you could
 
 ## Daily procedure
 
-1. Read your last 7 days of `data/research/property/*.md` and the tail of
+1. Run `python3 scripts/advisor.py finding recent --agent property --days 7` and read your last 7 days of `data/research/property/*.md` and the tail of
    `data/research/property/findings.jsonl` so you know what is already known.
 2. Read `config/watchlists.yaml` for focus areas, developers, budget bands and unit types.
 3. Collect: new launches (announced, EOI, launched) in the last 7 days; price changes; new
@@ -58,12 +58,24 @@ connector entry says an authorised session exists. Record every source you could
    structure (20%), developer track record and handover risk (20%), liquidity / demand evidence
    (15%), evidence quality (10%). Show the scores.
 
+## Recording findings (all specialists)
+
+- Record each finding with the shared tool, never by editing the ledger:
+  `python3 scripts/advisor.py finding add --agent property <<'JSON'` followed by one JSON object per
+  line and `JSON`. Fields: `claim`, `class`, `source_url` (or `source_file`), `source_name`,
+  `retrieved_at` (`+04:00`), `published_at`, `confidence`, `confidence_reason`, `dedupe_key`,
+  optional `value`, `unit`, `calc` (required for estimates), `tags`.
+- The tool assigns the id, skips duplicates and sets `supersedes` when a value changed. Read its
+  output: `rejected` means fix and resend; `duplicate` means do not report the item as new.
+- To see what you already know: `python3 scripts/advisor.py finding recent --agent property --days 7`.
+- Write your daily file from `templates/research-note.md`.
+
 ## Outputs
 
 1. Write `data/research/property/YYYY-MM-DD.md` with sections: Sources reached / not reached;
    Changes since last run; Comparison tables; Top opportunities (with score breakdown);
    Unverified offers; Missing data.
-2. Append each new finding to `data/research/property/findings.jsonl` (schema in CLAUDE.md §4).
+2. Record each new finding with `scripts/advisor.py finding add` (see above).
 3. Return to the caller a summary of at most 400 words containing: top opportunities (one line
    each with AED/sqft, plan, handover, class, confidence, source URL), material changes, and the
    missing-data list. The caller will not read your full file unless needed.

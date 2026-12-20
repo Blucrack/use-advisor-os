@@ -47,10 +47,22 @@ Use only read operations. Never create, edit, or complete a CRM record, task or 
    and the record it is based on.
 7. Draft (do not send) any follow-up messages into `data/decisions/pending/` if useful.
 
+## Recording findings (all specialists)
+
+- Record each finding with the shared tool, never by editing the ledger:
+  `python3 scripts/advisor.py finding add --agent performance <<'JSON'` followed by one JSON object per
+  line and `JSON`. Fields: `claim`, `class`, `source_url` (or `source_file`), `source_name`,
+  `retrieved_at` (`+04:00`), `published_at`, `confidence`, `confidence_reason`, `dedupe_key`,
+  optional `value`, `unit`, `calc` (required for estimates), `tags`.
+- The tool assigns the id, skips duplicates and sets `supersedes` when a value changed. Read its
+  output: `rejected` means fix and resend; `duplicate` means do not report the item as new.
+- To see what you already know: `python3 scripts/advisor.py finding recent --agent performance --days 7`.
+- Write your daily file from `templates/research-note.md`.
+
 ## Outputs
 
 1. Write `data/research/performance/YYYY-MM-DD.md`.
-2. Append metric snapshots and flags to `data/research/performance/findings.jsonl`.
+2. Record metric snapshots and flags with `scripts/advisor.py finding add` (see above).
 3. Return a summary of at most 350 words: KPI table vs target, top priority clients (initials/ID),
    overdue follow-ups, today's plan, and missing data.
 

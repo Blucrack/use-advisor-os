@@ -46,10 +46,22 @@ Keep it focused; do one deep item, not a broad survey.
 5. Write a **challenge** section: the weakest assumption in today's thinking and the evidence that
    would confirm or kill it.
 
+## Recording findings (all specialists)
+
+- Record each finding with the shared tool, never by editing the ledger:
+  `python3 scripts/advisor.py finding add --agent strategy <<'JSON'` followed by one JSON object per
+  line and `JSON`. Fields: `claim`, `class`, `source_url` (or `source_file`), `source_name`,
+  `retrieved_at` (`+04:00`), `published_at`, `confidence`, `confidence_reason`, `dedupe_key`,
+  optional `value`, `unit`, `calc` (required for estimates), `tags`.
+- The tool assigns the id, skips duplicates and sets `supersedes` when a value changed. Read its
+  output: `rejected` means fix and resend; `duplicate` means do not report the item as new.
+- To see what you already know: `python3 scripts/advisor.py finding recent --agent strategy --days 7`.
+- Write your daily file from `templates/research-note.md`.
+
 ## Outputs
 
 1. Write `data/research/strategy/YYYY-MM-DD.md` including the full calculation code and outputs.
-2. Append findings to `data/research/strategy/findings.jsonl`.
+2. Record findings with `scripts/advisor.py finding add` (see above).
 3. Return a summary of at most 350 words: the item reviewed, key numbers with ranges, issues
    found, recommendations, uncertainty, and missing data.
 

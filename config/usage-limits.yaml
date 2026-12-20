@@ -11,3 +11,8 @@ specialist_models:
   social-media-intel: sonnet
   strategy-finance: opus
   chief-of-staff: opus
+# Per-run controls used by scripts/run-daily.sh
+run_timeout_minutes: 90
+max_turns_per_run: 120
+max_budget_usd_per_run: 10        # client-side estimate; adjust after the first real runs
+max_retries_per_run: 1

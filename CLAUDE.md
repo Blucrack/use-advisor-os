@@ -35,7 +35,8 @@ Configurable targets live in `config/targets.yaml`. The standing objectives are:
 | Social Media Intelligence | `.claude/agents/social-media-intel.md` | Instagram analytics, competitor patterns, original content ideas and scripts |
 | Strategy & Financial Modeling | `.claude/agents/strategy-finance.md` | Audits models (ROI, IRR, cash flow, leverage), challenges assumptions, strategy |
 
-Run the full daily cycle with: `claude --agent chief-of-staff "Run today's daily cycle"`.
+Run the full daily cycle with: `claude --agent chief-of-staff "Run today's daily cycle"`,
+`/daily-cycle` inside a session, or `bash scripts/run-daily.sh` unattended.
 
 ## 4. Research and evidence standard (mandatory for every agent)
 
@@ -113,8 +114,13 @@ data/
   inputs/                             owner-supplied exports (CRM, calendar, Instagram, models)
 ```
 
-- Before adding a finding, search the agent's `findings.jsonl` for the same `dedupe_key`. If the
-  value has not changed, do not add it again; if it changed, add it with `supersedes: <old id>`.
+- Record findings only through `python3 scripts/advisor.py finding add --agent <agent>`. It validates
+  the §4 fields (schema: `schemas/finding.schema.json`), assigns the id, skips duplicates (same
+  `dedupe_key` and claim) and sets `supersedes` when a value changed.
+- Runs are controlled by `scripts/advisor.py run start|finish` (lock, duplicate-report guard,
+  daily run limit, `data/logs/runs.jsonl`). Unattended runs use `scripts/run-daily.sh`.
+- Templates: `templates/daily-report.md`, `templates/research-note.md`, `templates/pending-draft.md`.
+- `data/knowledge/` holds reusable reference files; see its README.
 - Never overwrite or delete past reports or findings. Corrections are new entries.
 - Dates in filenames are Asia/Dubai dates.
 
