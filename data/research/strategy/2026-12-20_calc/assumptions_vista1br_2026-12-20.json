@@ -1,0 +1,95 @@
+{
+  "_meta": {
+    "analysis": "Al Maryah Vista 1 1BR, ready resale, 7-year hold. Rebuilt by strategy agent from workbook 05 (00_Inputs, 09_Valuation r9, 10_Payment_Schedules r7) for the owner's uae_re_models package. Proposed file only; not market-verified.",
+    "subject_id": "P-0003 Vista 1 / U02",
+    "prepared_by": "strategy agent, run test-20261220",
+    "date": "2026-12-20",
+    "currency": "AED",
+    "notes": "Package limits: semi-annual periods; exit_price given explicitly per scenario because the package cannot model a path-dependent growth index; AED 5,000 seller fee folded into exit_cost_pct; leasing 4% folded into management_fee_pct; FF&E 4 + maintenance 3 AED/sqft folded into annual_maintenance; no 1-month lease-up; unlevered only (package loan is interest-only, see audit)."
+  },
+  "_tags": {
+    "purchase_price": {
+      "class": "UNV",
+      "source_id": "report 02 Vista 1 1BR median ASK, n=57",
+      "rationale": "asking price, not registered (audit E01)"
+    },
+    "area_sqft": {
+      "class": "EST",
+      "source_id": "workbook 05 10_Payment_Schedules!G7",
+      "rationale": "595 = 1.25m / 2,100 psf; median listed size is 543 (audit E06)"
+    },
+    "acquisition_cost_pct": {
+      "class": "FACT/ASM",
+      "source_id": "ADGM RA Schedule of Fees s.10 (2% transfer) + 2% brokerage x 1.05 VAT",
+      "rationale": "0.041 + AED 5,000 admin [ASM]"
+    },
+    "annual_rent": {
+      "class": "EST",
+      "source_id": "report 04 median asking rent 85k for ~550 sqft, scaled to 595",
+      "rationale": "asking rent, not registered"
+    },
+    "annual_service_charge": {
+      "class": "ASM",
+      "source_id": "report 04 line 379 (AED 15/sqft), no OA budget cited",
+      "rationale": "15 x 595"
+    },
+    "exit_price": {
+      "class": "FCST",
+      "source_id": "fair value 1,988.6/sqft x NB growth index x 1.005^7",
+      "rationale": "exit at fair value, not purchase price (audit E02)"
+    }
+  },
+  "base": {
+    "purchase_price": 1250000,
+    "periods_per_year": 2,
+    "hold_periods": 14,
+    "payment_plan": [
+      [
+        0,
+        1.0
+      ]
+    ],
+    "handover_period": 0,
+    "acquisition_cost_pct": 0.041,
+    "acquisition_cost_fixed": 5000,
+    "annual_rent": 88000,
+    "rent_growth": 0.02,
+    "vacancy_pct": 0.07,
+    "management_fee_pct": 0.09,
+    "annual_service_charge": 8925,
+    "annual_maintenance": 4165,
+    "cost_inflation": 0.03,
+    "exit_price": 1491184,
+    "capital_growth": 0.0,
+    "exit_cost_pct": 0.024353,
+    "loan_ltv": 0.0,
+    "loan_rate": 0.0,
+    "discount_rate": 0.08,
+    "benchmark_rate": 0.05
+  },
+  "scenarios": {
+    "bear": {
+      "exit_price": 1147086,
+      "exit_cost_pct": 0.025359,
+      "rent_growth": 0.0
+    },
+    "base": {},
+    "bull": {
+      "exit_price": 1789843,
+      "exit_cost_pct": 0.023794,
+      "rent_growth": 0.035
+    },
+    "base_median_unit_543sqft": {
+      "purchase_price": 1250000,
+      "annual_rent": 85000,
+      "annual_service_charge": 8145,
+      "annual_maintenance": 3801,
+      "exit_price": 1360862
+    }
+  },
+  "scenario_probabilities": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  }
+}

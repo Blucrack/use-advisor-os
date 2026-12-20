@@ -1,0 +1,35 @@
+=== CHECK 1: workbook 05 Vista 1BR rebuild (own XIRR) ===
+{'fv_unit': 1183194, 'exit_value': 1491184, 'exit_net': 1454869, 'total_in': 1306250}
+Unlevered, exit at fair value (report 05: 6.3%, 06: 6.27%, XNPV -123,535): XIRR 6.3232%  XNPV@8% -118,543  multiple 1.463x  net profit 604,750 
+Levered 65% LTV 4.75% 25y amortising (report 05: 7.9%): XIRR 7.8710%  XNPV@8% -4,090  multiple 1.676x  net profit 342,723 
+Levered at CBUAE 60% investor LTV: XIRR 7.6211%  XNPV@8% -13,164  multiple 1.638x  net profit 362,609 
+Unlevered, exit at price x market (audit E02 basis; 06: 7.0%): XIRR 7.0214%  XNPV@8% -70,629  multiple 1.526x  net profit 687,178 
+Median unit 543 sq ft / AED 85k rent (audit E06: 5.0%): XIRR 5.4146%  XNPV@8% -178,545  multiple 1.386x  net profit 504,439 
+Max price at 7% hurdle (595 sq ft, 88k): AED 1,202,390 = 2,021/sq ft  (05: 1,136,126 at 8%)
+Max price at 8% hurdle (595 sq ft, 88k): AED 1,136,126 = 1,909/sq ft  (05: 1,136,126 at 8%)
+Max price at 8% (543 sq ft, 85k): AED 1,078,487 = 1,986/sq ft, 12.7x rent
+
+--- Sensitivity, unlevered XIRR, exit at fair value ---
+  rent -10%                5.10%
+  rent +10%                7.50%
+  growth 2029-33 -1pp      5.47%
+  growth +1pp              7.19%
+  bear path                2.65%
+  bull path                8.98%
+  service charge AED 18    6.03%
+  price -10% (1.125m)      8.18%
+  levered 60% LTV @ 4.75%    7.62%
+  levered 60% LTV @ 5.75%    6.57%
+  levered 60% LTV @ 6.75%    5.50%
+Break-even gross exit (undiscounted, 0% return): AED 873,462 = 1,468/sq ft (05: 1,468)
+
+=== CHECK 2: package metrics vs own code ===
+package per-period 3.551375% -> annualised 14.9803%; own XIRR 14.9791%
+package equity multiple 1.2900; own 1.2900
+package Vista 1BR unlevered: IRR 6.4192%  NPV@8% -110,866  multiple 1.465  net yield y1 4.699%
+
+=== CHECK 3: financing defects in cashflow.py ===
+off-plan 60/40, LTV 50%: handover period net = 100,000 (purchase -400,000, loan 500,000) -> investor RECEIVES cash
+levered IRR as modelled 7.05% vs loan capped at 40% balance 6.86%
+Vista 1BR levered 65%: package interest-only 8.89% vs amortising + fees 7.87%
+quarterly rate: package 1.16692% vs bank (4.75% nominal, monthly) 1.19221%; interest understated 2.1%

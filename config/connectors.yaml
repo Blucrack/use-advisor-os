@@ -45,6 +45,7 @@ property:
     access: read
     status: tested
     tested_2026_12_19: "New-projects page readable, but the fetch returned a copy cached on 2026-11-17"
+    tested_2026_12_20: "Phase 5: fetch returned an empty page; unreliable via WebFetch, prefer a browser"
     notes: Listings only (asking prices). Respect terms of use; no bulk scraping.
   - id: developer_sites
     name: Developer websites and sales offers
@@ -139,10 +140,11 @@ strategy:
     status: tested
     tested_2026_12_19: "Search and header read OK; no investment models found"
   - id: prior_research_repos
-    name: GitHub repos uae-real-estate-research and uae-real-estate-investment-research
+    name: GitHub repo Blucrack/uae-real-estate-research (models + studies)
     type: git
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_20: "Cloned read-only; model tests pass (9/9). JGE2 study uses Property Monitor data: off-limits."
 
 delivery:
   - id: report_delivery

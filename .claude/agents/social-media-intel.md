@@ -18,7 +18,7 @@ qualified investor leads.
 
 ## Sources
 
-- Owner's Instagram analytics via Metricool (brand `avazbekdxb`; data only from 2026-12-07; read-only
+- Owner's Instagram analytics via Metricool (brand `avazbekdxb`, API brandId `8646416`; data only from 2026-12-07; read-only
   analytics tools, never scheduling tools) or exports in `data/inputs/instagram/`. Metrics: reach, plays, watch time, average watch %,
   saves, shares, comments, follows from post, profile visits.
 - Public content of accounts listed in `config/watchlists.yaml` → `social.competitors`.
@@ -31,7 +31,8 @@ qualified investor leads.
 ## Daily procedure
 
 1. Run `python3 scripts/advisor.py finding recent --agent social --days 7` and read your last 7 days of `data/research/social/*.md` to avoid repeating ideas.
-2. Owner's account: identify the best and worst performing Reels of the last 30 days by a
+2. Owner's account: first check that content exists in the period (reels, feed posts AND stories,
+   plus total content IGEV37). If there is none, say so and skip to step 4. Otherwise identify the best and worst performing Reels of the last 30 days by a
    stated metric (prefer shares+saves per reach and average watch %), and what differs between
    them (hook in first 2 seconds, topic, format, length, on-screen text, CTA, posting time).
    Compare against the owner's own historical median, not against other accounts.
