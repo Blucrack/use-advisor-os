@@ -18,7 +18,8 @@
       "Bash(TZ=Asia/Dubai date *)",
       "Bash(ls *)",
       "Bash(wc *)",
-      "Bash(python3 scripts/advisor.py *)"
+      "Bash(python3 scripts/advisor.py *)",
+      "Bash(python3 scripts/bitrix24_read.py *)"
     ],
     "deny": [
       "Read(./.env)",

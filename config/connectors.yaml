@@ -2,14 +2,16 @@
 # status: untested | tested | blocked | not_configured
 # Nothing here may be described as working until status is `tested` with a test note in docs/.
 # Credentials are NEVER stored here: use claude.ai connectors, env vars (see .env.example) or the OS keychain.
-# Audit date of this file: 2026-12-19 (Phase 1). Phase 4 tests each entry.
+# Audit date: 2026-12-19 (Phase 1). Phase 4 test results: docs/phase-4-integration-audit.md.
+# Note: tests ran in the Claude cloud session and the desktop browser; Claude Code CLI on the Mac is untested.
 
 property:
   - id: dld_dubai_pulse
     name: DLD transactions (Dubai Pulse open data / DXBinteract)
     type: public_web_or_open_data
     access: read
-    status: untested
+    status: not_configured
+    tested_2026_12_19: "DLD site loads; Dubai Pulse transactions need an access request (about 14 days) and an API key"
     notes: Primary source for Dubai transaction prices.
   - id: property_monitor
     name: Property Monitor
@@ -21,30 +23,35 @@ property:
     name: GenieMap
     type: licensed_platform
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "Works in the Claude desktop built-in browser (signed in, 2,788 projects). Not yet reachable from Claude Code CLI."
     notes: Owner confirmed access on 2026-12-19. Route (owner's signed-in browser session vs. exports into data/inputs/) to be set and tested in Phase 4. Respect GenieMap's terms; no bulk extraction.
   - id: adrec_dari
     name: ADREC / DARI (Abu Dhabi)
     type: public_web
     access: read
-    status: untested
+    status: blocked
+    tested_2026_12_19: "adrec.gov.ae returned an empty CMS page to a plain fetch; needs a browser or another URL"
   - id: bayut
     name: Bayut
     type: public_web
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "New-projects page readable via fetch (asking prices)"
     notes: Listings only (asking prices). Respect terms of use; no bulk scraping.
   - id: property_finder
     name: Property Finder
     type: public_web
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "New-projects page readable, but the fetch returned a copy cached on 2026-11-17"
     notes: Listings only (asking prices). Respect terms of use; no bulk scraping.
   - id: developer_sites
     name: Developer websites and sales offers
     type: public_web
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "emaar.com communities page readable"
   - id: hasdata_scrape
     name: HasData plugin (generic URL scrape, Google search)
     type: plugin
@@ -57,37 +64,44 @@ macro:
     name: Claude Code WebSearch / WebFetch
     type: built_in
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "WebSearch and WebFetch work in the cloud session; CBUAE refused, WAM and DXBinteract need JavaScript"
   - id: adgm_difc_registers
     name: ADGM and DIFC public registers and newsrooms
     type: public_web
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "ADGM announcements and DIFC news readable"
 
 performance:
   - id: crm
     name: Bitrix24 CRM (confirmed by owner 2026-12-19)
-    type: tbd
+    type: rest_webhook
+    client: scripts/bitrix24_read.py (read-only allowlist)
     access: read
-    status: not_configured
+    status: tested
+    tested_2026_12_19: "Owner ran test on Mac: scope crm; 133 leads, 0 deals, 0 contacts, 2294 activities. Portal a1-properties.bitrix24.com. Not reachable from the Claude Mac sandbox (proxy); runs from Claude Code on the Mac."
     needs: Choose route in Phase 4 - read-only Bitrix24 REST webhook (token in .env as BITRIX24_WEBHOOK_URL), an MCP server, or CSV/XLSX exports into data/inputs/crm/.
   - id: google_calendar
     name: Google Calendar (claude.ai connector)
     type: mcp_connector
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "Read OK; no events in the last 7 days"
     notes: Connected at account level on 2026-12-19. Write tools exist; guard hook asks before any.
   - id: gmail
     name: Gmail (claude.ai connector)
     type: mcp_connector
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "Search OK (IDs only)"
     notes: For lead and follow-up signals only. Sending requires approval.
   - id: notion
     name: Notion (claude.ai connector)
     type: mcp_connector
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "Workspace identity read OK; content not yet mapped"
     notes: Possible home for tasks and meeting notes; confirm with owner.
   - id: zoho_mail
     name: Zoho Mail (claude.ai connector)
@@ -107,7 +121,8 @@ social:
     name: Metricool (claude.ai connector)
     type: mcp_connector
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "Brand avazbekdxb; data only from 2026-12-07; no reels or content in the last 90 days"
     notes: Owner confirmed (2026-12-19) Instagram analytics come from Metricool. Primary source for Agent 4. Scheduling tools exist; guard hook asks first.
   - id: instagram_exports
     name: Instagram Insights exports
@@ -121,7 +136,8 @@ strategy:
     name: Google Drive and Sheets (claude.ai connectors)
     type: mcp_connector
     access: read
-    status: untested
+    status: tested
+    tested_2026_12_19: "Search and header read OK; no investment models found"
   - id: prior_research_repos
     name: GitHub repos uae-real-estate-research and uae-real-estate-investment-research
     type: git
