@@ -1,0 +1,14 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+irr_unlevered            0.0642
+irr_levered              0.0762
+npv_unlevered            -110,865.5700
+equity_multiple_levered  1.6290
+peak_equity              568,000.0000
+cash_on_cash_yr1         0.0183
+net_yield_year1          0.0470
+break_even_exit_0pct     870,120.3463
+break_even_exit_hurdle   1,685,263.7835

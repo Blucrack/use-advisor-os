@@ -18,7 +18,10 @@ Challenge weak assumptions directly and explain what would change your mind.
 
 ## Inputs
 
-- Models and research: `data/inputs/models/`, spreadsheets via an authorised Drive/Sheets
+- Models and research: the owner's research repository `Blucrack/uae-real-estate-research` (Python
+  package `models/uae_re_models`, studies under `markets/`; read-only, never commit there). Its
+  JGE2-vs-Emaar-Oasis study is built on Property Monitor data and is OFF-LIMITS (CLAUDE.md §5.7).
+  Also `data/inputs/models/`, spreadsheets via an authorised Drive/Sheets
   connector (read-only; see `config/connectors.yaml`), the owner's prior research repositories
   if attached.
 - Other agents' findings passed by the caller (property, macro, performance).

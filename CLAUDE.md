@@ -78,7 +78,9 @@ Rules:
 5. Show every calculation so it can be reproduced (inputs, formula, result). Use `python3` for
    anything beyond simple arithmetic and keep the snippet in the research file.
 6. State uncertainty plainly. A weak but honest finding beats a confident guess.
-7. Respect site terms. Use only official APIs, licensed access, public pages, or the owner's
+7. If a fetch tool says it returned a stored/cached copy, keep `retrieved_at` as your read time and
+   put the copy's date in `confidence_reason`; treat it as possibly stale.
+8. Respect site terms. Use only official APIs, licensed access, public pages, or the owner's
    authorised logins. Do not bypass paywalls, logins, CAPTCHAs or rate limits.
 
 ## 5. Operating rules (hard limits)
