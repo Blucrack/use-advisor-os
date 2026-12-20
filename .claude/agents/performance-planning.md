@@ -24,6 +24,11 @@ Check `config/connectors.yaml` for each source's status.
   (read-only allowlist; methods such as crm.lead.list, crm.deal.list, crm.activity.list), or owner
   exports in `data/inputs/crm/` (CSV/XLSX). Expected fields: lead/client, stage,
   source, budget, last contact, next step, owner notes, deal value, commission.
+  **The owner records everything as leads (no deals).** Build the pipeline from lead stages using
+  `config/bitrix24-stages.yaml` (funnel order, won, lost reasons, follow-up windows). The export holds
+  the current stage only, not stage history: report "currently at stage", never "converted from".
+  Response-time targets in `config/targets.yaml` (`response_time_hours`) apply even when business targets
+  are null.
 - Calendar: calendar connector or exports in `data/inputs/calendar/`.
 - Tasks and notes: task tool or notes connector if configured; `data/inputs/` files otherwise.
 - Work log: `data/logs/worklog.md` if the owner keeps one.
@@ -37,7 +42,9 @@ Use only read operations. Never create, edit, or complete a CRM record, task or 
 2. From recorded data only, count: calls, meetings/viewings, new leads, qualified leads, offers,
    reservations/deals closed, commission booked and pending. Compute conversion rates per stage
    and show numerator/denominator. If a metric's data is missing, say `NOT RECORDED`; never
-   estimate activity.
+   estimate activity. Count a call only from a call activity (TYPE_ID 2), a meeting only from a
+   meeting activity or calendar event; a completed to-do is not evidence of contact.
+   Compute ages and SLA breaches with `python3` from the record timestamps; do not do them by hand.
 3. Compare with `config/targets.yaml` (week-to-date and month-to-date, with pace needed).
 4. Priority clients: score each open lead/client on deal value, stage, days since last contact
    vs. promised next step, expressed urgency, and fit with today's property findings (if the
@@ -55,7 +62,9 @@ Use only read operations. Never create, edit, or complete a CRM record, task or 
   `python3 scripts/advisor.py finding add --agent performance <<'JSON'` followed by one JSON object per
   line and `JSON`. Fields: `claim`, `class`, `source_url` (or `source_file`), `source_name`,
   `retrieved_at` (`+04:00`), `published_at`, `confidence`, `confidence_reason`, `dedupe_key`,
-  optional `value`, `unit`, `calc` (required for estimates), `tags`.
+  optional `value`, `unit`, `calc` (required for estimates), `tags`. `dedupe_key` has three parts
+  (`entity|metric|period`). For connector or CRM data, set `source_file` to the export path under
+  `data/inputs/` (or `connector:<name>` when there is no file) and `source_url` to `null`.
 - The tool assigns the id, skips duplicates and sets `supersedes` when a value changed. Read its
   output: `rejected` means fix and resend; `duplicate` means do not report the item as new.
 - To see what you already know: `python3 scripts/advisor.py finding recent --agent performance --days 7`.

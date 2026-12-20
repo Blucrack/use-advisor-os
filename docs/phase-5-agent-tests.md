@@ -10,7 +10,7 @@ passes `python3 scripts/advisor.py finding validate` with 0 problems.
 | Macro & Investment | Cloud session | Works | 8 | CBUAE, WAM, DXBinteract need a browser; several facts are single-source (reported_fact) |
 | Social Media | Cloud session (Metricool connector) | Works | 7 | Account has 0 reels/feed/stories since Metricool data starts (2026-12-07); no audit possible, ideas only |
 | Strategy & Financial Modeling | Cloud session (read-only clone of `uae-real-estate-research`) | Works | 10 | Registered Al Maryah prices/leases need the owner's UAE Pass; JGE2 study skipped (Property Monitor data) |
-| Performance & Planning | Mac (Bitrix24 via `scripts/bitrix24_read.py`) | **Pending** | 0 | Needs the Mac: the cloud and the Mac sandbox cannot reach bitrix24.com |
+| Performance & Planning | Mac (Bitrix24 via `scripts/bitrix24_read.py`) | Works on data; agent registration and hook not yet proven | 10 | No calls, meetings, deal values or targets recorded; export has no stage history |
 
 ## What each test showed
 
@@ -47,9 +47,28 @@ passes `python3 scripts/advisor.py finding validate` with 0 problems.
 - Fix applied: the agent file names the research repo and marks the JGE2-vs-Oasis study off-limits.
 
 ### Performance & Planning
-Pending the Mac run. It will read Bitrix24 lead stages and sources, export leads and activities to
-`data/inputs/crm/` (git-ignored), and build the pipeline from lead stages because the owner records
-everything as leads (0 deals, 0 contacts).
+Run on the Mac on 2026-12-20. Bitrix24 was read only; nothing was changed there or in Google.
+- Data reached: 133 leads (10 open: 1 Fresh, 5 No Answer, 4 Contact Later; 123 in failed stages),
+  196 activities since 20 Nov (195 to-dos, 1 call), all 28 lead stages and source names.
+  Main loss reasons: Not Interested 33, Junk 26, Wrong Contact 19, Never Answer 16, Broker/Agent 10.
+  Sources: Facebook 97, WhatsApp 20.
+- Agent output: a time-blocked plan (fresh lead first, then No Answer leads with to-dos due today,
+  one overdue activity), 10 findings recorded, CRM IDs only in the summary. Files stay git-ignored
+  (`data/inputs/crm/`, `data/research/performance/`).
+- Recorded as NOT RECORDED, correctly: meetings, viewings, commission, pipeline value (OPPORTUNITY is
+  empty on every lead), calls outside the CRM.
+- Problems seen:
+  1. The session opened in `~/Claude Code` (parent folder), so the project agents and hook were not
+     loaded; the definition was followed by a general agent. The registered agent and `guard.py` are
+     still untested on the Mac. Next run must start inside `~/Claude Code/uae-advisor-os`.
+  2. `claude` is not on the Terminal PATH (Claude Code runs inside the desktop app), so
+     `claude --agent ...` and `scripts/run-daily.sh` do not work from Terminal yet.
+  3. One finding was rejected for a two-part `dedupe_key`; resent correctly.
+  4. A lead age was miscounted by hand (14 h instead of about 12 h).
+  5. The rules did not say how to cite a connector or CRM export as a source.
+- Fixes applied: `config/bitrix24-stages.yaml` (stage map, funnel order, follow-up windows, loss
+  reasons); performance agent now builds the pipeline from lead stages, counts calls only from call
+  activities, computes ages with python3, uses `response_time_hours`, and cites CRM data by export path.
 
 ## Cross-cutting fixes
 - `CLAUDE.md` §4 rule 7: when a fetch returns a stored copy, keep `retrieved_at` as the read time and
@@ -60,4 +79,7 @@ everything as leads (0 deals, 0 contacts).
 1. Run the property agent on the Mac so it can use GenieMap in the desktop browser.
 2. Request Dubai Pulse (DLD) API access for transaction comps.
 3. Add competitor Instagram handles to `config/watchlists.yaml`.
-4. Fill targets in `config/targets.yaml` (commission, calls, meetings) so KPIs can be tracked.
+4. Fill targets in `config/targets.yaml` (new leads, calls, meetings, deals, commission) so KPIs can be tracked.
+5. Log calls and viewings as Bitrix24 activities (or say where else they are logged); without that the
+   agent cannot measure them.
+6. Enter a deal value (OPPORTUNITY) on qualified leads so pipeline value and commission can be tracked.
