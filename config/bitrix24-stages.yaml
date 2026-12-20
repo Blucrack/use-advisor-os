@@ -1,0 +1,39 @@
+# Bitrix24 lead stages (crm.status.list, ENTITY_ID=STATUS), read 2026-12-20.
+# The owner records all work as leads (no deals), so the pipeline is built from these stages.
+# Refresh with: python3 scripts/bitrix24_read.py call crm.status.list '{"filter":{"ENTITY_ID":"STATUS"}}'
+# "sla" is the follow-up window written in the stage name.
+funnel:            # in-process stages, in pipeline order
+  - {id: UC_P7EK98, name: Unassigned,                    step: intake}
+  - {id: UC_XPL0PH, name: Propspace Leads,               step: intake}
+  - {id: NEW,       name: Fresh Leads,                   step: new,         sla: 15m}
+  - {id: UC_MN1VT9, name: No Answer,                     step: attempting,  sla: 24h}
+  - {id: PROCESSED, name: Contacted,                     step: contacted,   sla: 48h}
+  - {id: UC_JU81KA, name: Qualified/Hot,                 step: qualified,   sla: 7d}
+  - {id: UC_MO23XS, name: Options Sent,                  step: options,     sla: 7d}
+  - {id: UC_XT29CJ, name: Meeting & Viewing,             step: meeting,     sla: 72h}
+  - {id: UC_MW6A08, name: Offer/Negotiation,             step: offer,       sla: 7d}
+  - {id: UC_EF5AHD, name: Contact Later/Future Prospect, step: nurture,     sla: 14d}
+won:
+  - {id: CONVERTED, name: DEAL}
+lost:              # failed stages; reasons for loss analysis
+  JUNK: Closed Unsuccessfully
+  UC_059KNJ: Owner/Landlord
+  UC_NADFUY: Re-assign
+  "3": Junk Lead
+  "4": Wrong Contact Details
+  "5": Never Answer
+  "6": Not Interested
+  "7": Don't Call again
+  "8": Broker/Agent
+  "9": Budget Issues
+  "10": Job Seeker
+  UC_8H7WD7: Not Reachable
+  UC_N02I80: Duplicate/Already Exist
+  UC_161EMI: Lead Pool
+  UC_K4I1C4: Extend Activity Deadline
+  UC_XQVZNQ: test stage dont delete
+  UC_NIR9R9: Already Bought
+notes:
+  - Current stage only: the lead export has no stage history, so "reached stage X" cannot be counted from it.
+  - OPPORTUNITY is empty on all leads (2026-12-20): deal value and commission are NOT RECORDED.
+  - Activities are mostly to-dos (TYPE_ID 6); a completed to-do is not proof of a call or meeting.

@@ -37,6 +37,9 @@ Configurable targets live in `config/targets.yaml`. The standing objectives are:
 
 Run the full daily cycle with: `claude --agent chief-of-staff "Run today's daily cycle"`,
 `/daily-cycle` inside a session, or `bash scripts/run-daily.sh` unattended.
+Always start the session in the project folder (`~/Claude Code/uae-advisor-os` on the Mac), not a
+parent folder, or the agents, settings and hook are not loaded. The `claude` command and
+`run-daily.sh` need the Claude Code CLI on the Terminal PATH; in the desktop app use `/daily-cycle`.
 
 ## 4. Research and evidence standard (mandatory for every agent)
 
