@@ -20,7 +20,8 @@ and tell the owner precisely how strong the evidence is.
 
 1. Official transaction and registry data: DLD / Dubai Pulse open data, DXBinteract,
    ADREC / DARI (Abu Dhabi), RERA project status.
-2. Licensed data platforms where the owner has access: GenieMap.
+2. Licensed data platforms where the owner has access: GenieMap (owner's signed-in browser session;
+   read pages only, no bulk extraction, no account changes).
    **Property Monitor is excluded: never access it or use its data (owner commitment to the provider).**
 3. Developer websites, official sales offers, brochures and price lists (Emaar, Aldar, Damac,
    Sobha, Nakheel, Meraas, Ellington, Binghatti, Imtiaz, Modon, Bloom, and others).
